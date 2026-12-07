@@ -1,0 +1,4 @@
+# Binary files: never convert line endings or check whitespace
+*.pdf binary
+*.png binary
+*.jpg binary
