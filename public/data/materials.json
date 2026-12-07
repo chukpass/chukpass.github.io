@@ -1,0 +1,79 @@
+{
+  "sections": [
+    {
+      "id": "bigdata",
+      "title": "빅데이터분석기사 필기",
+      "tag": "2027 새 출제기준",
+      "status": "open",
+      "items": [
+        {
+          "id": "bigdata-1",
+          "label": "1과목",
+          "accent": "#0EA5A4",
+          "title": "빅데이터 분석기획",
+          "pages": 12,
+          "size": "2.6MB",
+          "version": "v1.0",
+          "file": "files/bigdata-1-summary-v1.0.pdf",
+          "cover": "img/bigdata-1-cover.jpg",
+          "download_name": "빅데이터분석기사_필기_1과목_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "bigdata-2",
+          "label": "2과목",
+          "accent": "#7C3AED",
+          "title": "빅데이터 탐색",
+          "pages": 13,
+          "size": "2.6MB",
+          "version": "v1.0",
+          "file": "files/bigdata-2-summary-v1.0.pdf",
+          "cover": "img/bigdata-2-cover.jpg",
+          "download_name": "빅데이터분석기사_필기_2과목_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "bigdata-3a",
+          "label": "3과목 기초",
+          "accent": "#F97316",
+          "title": "기초 분석기법",
+          "pages": 11,
+          "size": "2.5MB",
+          "version": "v1.0",
+          "file": "files/bigdata-3a-summary-v1.0.pdf",
+          "cover": "img/bigdata-3a-cover.jpg",
+          "download_name": "빅데이터분석기사_필기_3과목기초_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "bigdata-3b",
+          "label": "3과목 심화",
+          "accent": "#DB2777",
+          "title": "심화 분석기법",
+          "pages": 10,
+          "size": "2.5MB",
+          "version": "v1.0",
+          "file": "files/bigdata-3b-summary-v1.0.pdf",
+          "cover": "img/bigdata-3b-cover.jpg",
+          "download_name": "빅데이터분석기사_필기_3과목심화_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "bigdata-4",
+          "label": "4과목",
+          "accent": "#16A34A",
+          "title": "빅데이터 결과 해석",
+          "pages": 11,
+          "size": "2.5MB",
+          "version": "v1.0",
+          "file": "files/bigdata-4-summary-v1.0.pdf",
+          "cover": "img/bigdata-4-cover.jpg",
+          "download_name": "빅데이터분석기사_필기_4과목_요약노트_v1.0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sqld-adsp",
+      "title": "SQLD · ADsP",
+      "status": "soon",
+      "message": "기출 함정 정리 · 8주 합격 플랜 자료가 곧 올라옵니다.",
+      "items": []
+    }
+  ]
+}
