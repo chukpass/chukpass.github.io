@@ -15,7 +15,7 @@
           "size": "2.6MB",
           "version": "v1.0",
           "file": "files/bigdata-1-summary-v1.0.pdf",
-          "cover": "img/bigdata-1-cover.jpg",
+          "cover": "img/bigdata-1-card.jpg",
           "download_name": "빅데이터분석기사_필기_1과목_요약노트_v1.0.pdf"
         },
         {
@@ -27,7 +27,7 @@
           "size": "2.6MB",
           "version": "v1.0",
           "file": "files/bigdata-2-summary-v1.0.pdf",
-          "cover": "img/bigdata-2-cover.jpg",
+          "cover": "img/bigdata-2-card.jpg",
           "download_name": "빅데이터분석기사_필기_2과목_요약노트_v1.0.pdf"
         },
         {
@@ -39,7 +39,7 @@
           "size": "2.5MB",
           "version": "v1.0",
           "file": "files/bigdata-3a-summary-v1.0.pdf",
-          "cover": "img/bigdata-3a-cover.jpg",
+          "cover": "img/bigdata-3a-card.jpg",
           "download_name": "빅데이터분석기사_필기_3과목기초_요약노트_v1.0.pdf"
         },
         {
@@ -51,7 +51,7 @@
           "size": "2.5MB",
           "version": "v1.0",
           "file": "files/bigdata-3b-summary-v1.0.pdf",
-          "cover": "img/bigdata-3b-cover.jpg",
+          "cover": "img/bigdata-3b-card.jpg",
           "download_name": "빅데이터분석기사_필기_3과목심화_요약노트_v1.0.pdf"
         },
         {
@@ -63,7 +63,7 @@
           "size": "2.5MB",
           "version": "v1.0",
           "file": "files/bigdata-4-summary-v1.0.pdf",
-          "cover": "img/bigdata-4-cover.jpg",
+          "cover": "img/bigdata-4-card.jpg",
           "download_name": "빅데이터분석기사_필기_4과목_요약노트_v1.0.pdf"
         }
       ]
