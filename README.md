@@ -1,6 +1,6 @@
 # ChukPass 자료실
 
-축합격(ChukPass) 유튜브 채널의 데이터 자격증 학습 자료를 모은 무료 자료실입니다. 사이트: https://youneedpython.github.io/ChukPass/
+축합격(ChukPass) 유튜브 채널의 데이터 자격증 학습 자료를 모은 무료 자료실입니다. 사이트: https://chukpass.github.io/
 
 ## 화면 구성
 
