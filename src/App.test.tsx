@@ -1,6 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from './App';
+import Footer from './components/Footer';
 import materials from '../public/data/materials.json';
 import channel from '../public/data/channel.json';
 import videos from '../public/data/videos.json';
@@ -18,6 +19,12 @@ function mockData(videoData = videos, rejectMaterials = false) {
     json: () => Promise.resolve(url.includes('materials') ? materials : url.includes('videos') ? videoData : url.includes('schedule') ? schedule : channel),
   })));
 }
+
+test('Footer에 자료 이용 안내를 표시한다', () => {
+  const { container } = render(<Footer />);
+  expect(container.textContent).toContain('자료는 기출과 2027 출제기준을 바탕으로');
+  expect(container.textContent).not.toContain('\uBCF5\uC6D0');
+});
 
 test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만 재생한다', async () => {
   mockData();
