@@ -88,11 +88,11 @@ export function validateData(data, publicRoot = root) {
         }
         if (s.status === 'soon') {
           str(s.message, p + '.message');
-          if (s.intro !== undefined) str(s.intro, p + '.intro');
-          if (s.video !== undefined && obj(s.video, p + '.video')) {
-            video(s.video.id, p + '.video.id');
-            str(s.video.title, p + '.video.title');
-          }
+        }
+        if (s.intro !== undefined) str(s.intro, p + '.intro');
+        if (s.video !== undefined && obj(s.video, p + '.video')) {
+          video(s.video.id, p + '.video.id');
+          str(s.video.title, p + '.video.title');
         }
         if (s.tag !== undefined) {
           str(s.tag, p + '.tag');
