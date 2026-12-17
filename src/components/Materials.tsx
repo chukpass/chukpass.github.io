@@ -1,23 +1,23 @@
 import type { CSSProperties } from 'react';
 import type { Materials as MaterialsData } from '../data/types';
 import Status from './Status';
-import SummaryCards from './SummaryCards';
 
 export default function Materials({ data, error }: { data?: MaterialsData; error?: boolean }) {
   return (
     <section id="materials" aria-labelledby="materials-heading">
       <h2 id="materials-heading" className="sr-only">자료실</h2>
       {data ? data.sections.map(section => (
-        section.status === 'cards' ? <SummaryCards section={section} key={section.id} /> : <div className="material-section" key={section.id}>
+        <div className="material-section" id={section.id} key={section.id}>
           <div className="sh">
             <h2>{section.title}</h2>
             {section.tag && <span className="tag">{section.tag}</span>}
           </div>
           {section.status === 'soon' ? (
-            <div className="soon">
-              <b>준비 중</b>
-              {section.message}
-            </div>
+            <>
+              {section.intro && <p>{section.intro}</p>}
+              {section.video && <p><a href={`https://youtu.be/${section.video.id}`} target="_blank" rel="noopener">개편 총정리 영상 보기<span className="sr-only"> (새 탭)</span></a></p>}
+              <div className="soon"><b>준비 중</b>{section.message}</div>
+            </>
           ) : (
             <div className="grid">
               {section.items.map(item => (

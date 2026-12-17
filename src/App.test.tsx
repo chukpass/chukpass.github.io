@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
 import Footer from './components/Footer';
 import materials from '../public/data/materials.json';
@@ -35,8 +35,18 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   expect(screen.getByText(materials.sections[2].message!)).toBeTruthy();
   expect(screen.getByText('유튜브 구독하기').getAttribute('href')).toBe(channel.subscribe_url);
   expect(screen.getByText('구독하기').getAttribute('href')).toBe(channel.subscribe_url);
-  expect(screen.getAllByText('재생목록 보기')).toHaveLength(4);
-  expect(screen.getAllByText('재생목록 보기')[0].getAttribute('href')).toBe(`https://www.youtube.com/playlist?list=${channel.playlists[0].id}`);
+  expect(screen.getAllByText('재생목록 보기')).toHaveLength(5);
+  expect(screen.getByText('[정보처리기사] 필기 요약')).toBeTruthy();
+  const section = container.querySelector('#jeongcheogi') as HTMLElement;
+  expect(within(section).getByText(materials.sections[1].intro!)).toBeTruthy();
+  expect(within(section).getByText(materials.sections[1].message!)).toBeTruthy();
+  expect(within(section).getByText('준비 중')).toBeTruthy();
+  const link = within(section).getByRole('link', { name: /개편 총정리 영상 보기/ });
+  expect(link.getAttribute('href')).toBe('https://youtu.be/0WeNHeD6N1I');
+  expect(link.getAttribute('target')).toBe('_blank');
+  expect(within(section).queryByRole('tab')).toBeNull();
+  expect(section.querySelector('img')).toBeNull();
+  expect(screen.getAllByText('재생목록 보기')[0].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLJ-h9WiwyCRs');
   expect(screen.getAllByRole('button', { name: /재생$/ })).toHaveLength(6);
   fireEvent.click(screen.getByText('더 보기'));
   expect(screen.getAllByRole('button', { name: /재생$/ })).toHaveLength(12);

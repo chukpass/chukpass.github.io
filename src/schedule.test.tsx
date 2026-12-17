@@ -6,7 +6,7 @@ import { dDay, formatDate, koreanToday, nextExams, roundStatus } from './data/sc
 import { NextExams, Schedule } from './components/Schedule';
 
 const schedule = data as ScheduleData;
-const round = schedule.exams[0].rounds[0];
+const round = schedule.exams[1].rounds[0];
 afterEach(cleanup);
 
 test('한국 날짜, D-day와 접수 상태의 경계를 계산한다', () => {
@@ -20,8 +20,8 @@ test('한국 날짜, D-day와 접수 상태의 경계를 계산한다', () => {
   expect(roundStatus(round, '2027-04-10')).toBe('접수 마감');
   expect(roundStatus(round, '2027-04-11')).toBe('시험 끝');
 });
-test('종목마다 다음 시험을 골라 날짜순으로 표시하고 종료 상태를 안내한다', () => {
-  expect(nextExams(schedule, '2027-01-01').map(item => item.exam.id)).toEqual(['jeongcheogi', 'adsp', 'sqld', 'bigdata']);
+test('종목마다 다음 시험을 골라 종목 순서로 표시하고 종료 상태를 안내한다', () => {
+  expect(nextExams(schedule, '2027-01-01').map(item => item.exam.id)).toEqual(['jeongcheogi', 'bigdata', 'sqld', 'adsp']);
   const { rerender } = render(<NextExams data={schedule} today="2027-01-01" />);
   expect(screen.getAllByRole('article')).toHaveLength(4);
   rerender(<NextExams data={schedule} today="2028-01-01" />);
@@ -30,7 +30,9 @@ test('종목마다 다음 시험을 골라 날짜순으로 표시하고 종료 �
 test('탭 클릭과 화살표 키로 종목을 바꾸고 각각 네 회차를 표시한다', () => {
   render(<Schedule data={schedule} today="2027-04-11" />);
   const tabs = screen.getAllByRole('tab');
-  expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(5);
+  expect(tabs.map(tab => tab.textContent)).toEqual(['정보처리기사', '빅데이터분석기사', 'SQLD', 'ADsP']);
+  expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+  expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(7);
   expect(screen.getByText('다음 시험')).toBeTruthy();
   fireEvent.click(tabs[1]);
   expect(tabs[1].getAttribute('aria-selected')).toBe('true');
@@ -42,7 +44,7 @@ test('탭 클릭과 화살표 키로 종목을 바꾸고 각각 네 회차를 �
 });
 
 test('정보처리기사 시험 기간과 출처를 표시한다', () => {
-  const cbt = schedule.exams[3].rounds[0];
+  const cbt = schedule.exams[0].rounds[0];
   const before = new Date(`${cbt.exam}T00:00:00Z`);
   before.setUTCDate(before.getUTCDate() - 1);
   const after = new Date(`${cbt.exam_end}T00:00:00Z`);
@@ -56,5 +58,5 @@ test('정보처리기사 시험 기간과 출처를 표시한다', () => {
   expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(7);
   expect(screen.queryByText('사전점수 공개')).toBeNull();
   expect(screen.getByRole('link').getAttribute('href')).toContain('q-net.or.kr');
-  expect(screen.getByText(schedule.exams[3].notes![0])).toBeTruthy();
+  expect(screen.getByText(schedule.exams[0].notes![0])).toBeTruthy();
 });

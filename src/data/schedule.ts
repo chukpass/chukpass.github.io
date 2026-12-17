@@ -28,7 +28,7 @@ export function nextExams(schedule: Schedule, today: string) {
   return schedule.exams.flatMap(exam => {
     const round = nextRound(exam.rounds, today);
     return round ? [{ exam, round }] : [];
-  }).sort((a, b) => a.round.exam.localeCompare(b.round.exam)).slice(0, 4);
+  }).slice(0, 4);
 }
 export const roundName = (round: Round) => `${round.round}회${round.kind ? ` ${round.kind}` : ''}`;
 export const period = (dates: [string, string]) => `${formatDate(dates[0])} ~ ${formatDate(dates[1])}`;
