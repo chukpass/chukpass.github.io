@@ -14,14 +14,14 @@
   ],
   "playlists": [
     {
+      "id": "PLJ-h9WiwyCRs",
+      "title": "[정보처리기사] 필기 요약",
+      "thumbnail_video_id": "0WeNHeD6N1I"
+    },
+    {
       "id": "PLGvngF0ipchs",
       "title": "[빅데이터분석기사] 필기 풀이",
       "thumbnail_video_id": "Khz4pydTW2g"
-    },
-    {
-      "id": "PLKXOMZ5d2MlQ",
-      "title": "ADsP 기출 풀이",
-      "thumbnail_video_id": "EgkrWa366Ro"
     },
     {
       "id": "PLLIfRfYsCCA0",
@@ -32,6 +32,11 @@
       "id": "PLclOXNbEJ6gA",
       "title": "SQLD 기출 풀이",
       "thumbnail_video_id": "6LiS0AqeOJg"
+    },
+    {
+      "id": "PLKXOMZ5d2MlQ",
+      "title": "ADsP 기출 풀이",
+      "thumbnail_video_id": "EgkrWa366Ro"
     }
   ]
 }

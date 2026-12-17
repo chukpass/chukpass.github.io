@@ -83,53 +83,19 @@ export function validateData(data, publicRoot = root) {
         }
         str(s.id, p + '.id');
         str(s.title, p + '.title');
-        if (!['open', 'soon', 'cards'].includes(s.status)) {
+        if (!['open', 'soon'].includes(s.status)) {
           fail(p + '.status');
         }
         if (s.status === 'soon') {
           str(s.message, p + '.message');
+          if (s.intro !== undefined) str(s.intro, p + '.intro');
+          if (s.video !== undefined && obj(s.video, p + '.video')) {
+            video(s.video.id, p + '.video.id');
+            str(s.video.title, p + '.video.title');
+          }
         }
         if (s.tag !== undefined) {
           str(s.tag, p + '.tag');
-        }
-        const checkVideo = (v, q) => {
-          if (!obj(v, q)) return;
-          video(v.id, q + '.id');
-          str(v.title, q + '.title');
-          if (v.public_at !== undefined) timestamp(v.public_at, q + '.public_at');
-        };
-        if (s.status === 'cards') {
-          str(s.intro, p + '.intro');
-          str(s.notice, p + '.notice');
-          if (s.video !== undefined) checkVideo(s.video, p + '.video');
-          const ids = new Set();
-          if (!Array.isArray(s.subjects) || !s.subjects.length) fail(p + '.subjects');
-          arr(s.subjects, p + '.subjects', (subject, q) => {
-            if (!obj(subject, q)) return;
-            for (const k of ['id', 'label', 'title', 'scope']) str(subject[k], q + '.' + k);
-            if (typeof subject.accent !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(subject.accent)) fail(q + '.accent');
-            if (subject.message !== undefined) str(subject.message, q + '.message');
-            if (subject.video !== undefined) checkVideo(subject.video, q + '.video');
-            if (!Array.isArray(subject.cards) || subject.cards.length < 1 || subject.cards.length > 20) fail(q + '.cards');
-            arr(subject.cards, q + '.cards', (card, c) => {
-              if (!obj(card, c)) return;
-              str(card.id, c + '.id');
-              if (ids.has(card.id)) fail(c + '.id');
-              ids.add(card.id);
-              str(card.title, c + '.title');
-              if (!Array.isArray(card.points) || !card.points.length) fail(c + '.points');
-              arr(card.points, c + '.points', str);
-              if (card.image !== undefined) {
-                str(card.image, c + '.image');
-                str(card.alt, c + '.alt');
-                if (typeof card.image === 'string') {
-                  const target = path.resolve(publicRoot, card.image);
-                  if (!target.startsWith(path.resolve(publicRoot) + path.sep) || !existsSync(target)) fail(c + '.image');
-                }
-              }
-              if (card.t !== undefined && (!Number.isInteger(card.t) || card.t < 0 || !subject.video)) fail(c + '.t');
-            });
-          });
         }
         arr(s.items, p + '.items', (x, q) => {
           if (!obj(x, q)) {
