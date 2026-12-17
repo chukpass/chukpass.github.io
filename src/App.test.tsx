@@ -32,7 +32,7 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   const downloads = await screen.findAllByText('⬇ 다운로드');
   expect(downloads).toHaveLength(5);
   expect(downloads[0].getAttribute('download')).toBe(materials.sections[0].items[0].download_name);
-  expect(screen.getByText(materials.sections[1].message!)).toBeTruthy();
+  expect(screen.getByText(materials.sections[2].message!)).toBeTruthy();
   expect(screen.getByText('유튜브 구독하기').getAttribute('href')).toBe(channel.subscribe_url);
   expect(screen.getByText('구독하기').getAttribute('href')).toBe(channel.subscribe_url);
   expect(screen.getAllByText('재생목록 보기')).toHaveLength(4);

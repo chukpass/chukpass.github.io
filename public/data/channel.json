@@ -5,11 +5,12 @@
   "channel_id": "UCDUg7gK6GOfQW3GKXC2A4uw",
   "url": "https://www.youtube.com/@%EC%B6%95-%ED%95%A9%EA%B2%A9",
   "subscribe_url": "https://www.youtube.com/@%EC%B6%95-%ED%95%A9%EA%B2%A9?sub_confirmation=1",
-  "intro": "축합격은 빅데이터분석기사 · SQLD · ADsP 같은 데이터 자격증을 기출 풀이, 함정 정리, 합격 플랜으로 돕는 채널입니다.",
+  "intro": "축합격은 빅데이터분석기사 · SQLD · ADsP 같은 데이터 자격증을 기출 풀이, 함정 정리, 합격 플랜으로, 정보처리기사는 2027 새 출제기준 요약으로 돕는 채널입니다.",
   "topics": [
     "빅데이터분석기사",
     "SQLD",
-    "ADsP"
+    "ADsP",
+    "정보처리기사"
   ],
   "playlists": [
     {

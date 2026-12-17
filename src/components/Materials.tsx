@@ -1,13 +1,14 @@
 import type { CSSProperties } from 'react';
 import type { Materials as MaterialsData } from '../data/types';
 import Status from './Status';
+import SummaryCards from './SummaryCards';
 
 export default function Materials({ data, error }: { data?: MaterialsData; error?: boolean }) {
   return (
     <section id="materials" aria-labelledby="materials-heading">
       <h2 id="materials-heading" className="sr-only">자료실</h2>
       {data ? data.sections.map(section => (
-        <div className="material-section" key={section.id}>
+        section.status === 'cards' ? <SummaryCards section={section} key={section.id} /> : <div className="material-section" key={section.id}>
           <div className="sh">
             <h2>{section.title}</h2>
             {section.tag && <span className="tag">{section.tag}</span>}
