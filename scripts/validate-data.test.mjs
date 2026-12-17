@@ -17,3 +17,10 @@ test('준비 중 자료의 선택 필드와 시험 기간을 검사한다', () =
   section.video = null;
   expect(validateData(data)).toContain(`${sectionPath}.video`);
 });
+
+test('공개 자료의 영상 ID를 검사한다', () => {
+  const { data } = loadData();
+  const index = data.materials.sections.findIndex(item => item.id === 'jeongcheogi');
+  data.materials.sections[index].video.id = 'bad';
+  expect(validateData(data)).toContain(`materials.sections[${index}].video.id`);
+});

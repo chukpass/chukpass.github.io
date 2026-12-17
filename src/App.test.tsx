@@ -33,8 +33,7 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   const bigdata = materials.sections.find(item => item.id === 'bigdata')!;
   const jeongcheogi = materials.sections.find(item => item.id === 'jeongcheogi')!;
   const sqldAdsp = materials.sections.find(item => item.id === 'sqld-adsp')!;
-  expect(downloads).toHaveLength(5);
-  expect(downloads[0].getAttribute('download')).toBe(bigdata.items[0].download_name);
+  expect(downloads).toHaveLength(10);
   expect(screen.getByText(sqldAdsp.message!)).toBeTruthy();
   expect(Array.from(container.querySelectorAll('#jeongcheogi, #bigdata, #sqld-adsp')).map(section => section.querySelector('h2')?.textContent)).toEqual([
     '정보처리기사(정처기) 필기', '빅데이터분석기사 필기', 'SQLD · ADsP',
@@ -45,13 +44,27 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   expect(screen.getByText('[정보처리기사] 필기 요약')).toBeTruthy();
   const section = container.querySelector('#jeongcheogi') as HTMLElement;
   expect(within(section).getByText(jeongcheogi.intro!)).toBeTruthy();
-  expect(within(section).getByText(jeongcheogi.message!)).toBeTruthy();
-  expect(within(section).getByText('준비 중')).toBeTruthy();
+  expect(within(section).queryByText('준비 중')).toBeNull();
   const link = within(section).getByRole('link', { name: /개편 총정리 영상 보기/ });
   expect(link.getAttribute('href')).toBe('https://youtu.be/0WeNHeD6N1I');
   expect(link.getAttribute('target')).toBe('_blank');
   expect(within(section).queryByRole('tab')).toBeNull();
-  expect(section.querySelector('img')).toBeNull();
+  const cards = section.querySelectorAll('article.card');
+  expect(cards).toHaveLength(5);
+  jeongcheogi.items.forEach((item, index) => {
+    const card = within(cards[index] as HTMLElement);
+    const download = card.getByRole('link', { name: '⬇ 다운로드' });
+    const view = card.getByRole('link', { name: /바로 보기/ });
+    expect(item.file).toBe(`files/jeongcheogi-${['1a', '1b', '2', '3', '4'][index]}-summary-v1.0.pdf`);
+    expect(download.getAttribute('href')).toBe(item.file);
+    expect(download.getAttribute('download')).toBe(item.download_name);
+    expect(view.getAttribute('href')).toBe(item.file);
+    expect(card.getByText(`${item.pages}쪽 · ${item.size} · ${item.version}`)).toBeTruthy();
+  });
+  const bigdataSection = container.querySelector('#bigdata') as HTMLElement;
+  expect(within(bigdataSection).getAllByText('⬇ 다운로드')).toHaveLength(5);
+  expect(within(bigdataSection).getAllByText('⬇ 다운로드')[0].getAttribute('download')).toBe(bigdata.items[0].download_name);
+  expect(bigdataSection.querySelector(':scope > p')).toBeNull();
   expect(screen.getAllByText('재생목록 보기')[0].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLJ-h9WiwyCRs');
   expect(screen.getByText('[빅데이터분석기사] 필기 요약')).toBeTruthy();
   expect(screen.getAllByText('재생목록 보기')[1].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLYFSti9G1SQ4');

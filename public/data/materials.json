@@ -4,14 +4,74 @@
       "id": "jeongcheogi",
       "title": "정보처리기사(정처기) 필기",
       "tag": "2027 새 출제기준",
-      "status": "soon",
+      "status": "open",
       "intro": "2027.1.1~2029.12.31 출제기준: 4과목 × 20문항 = 80문항, 2시간. 과목마다 40점 이상, 전 과목 평균 60점 이상이면 합격입니다.",
-      "message": "과목별 요약노트 PDF를 준비하고 있어요.",
       "video": {
         "id": "0WeNHeD6N1I",
         "title": "정보처리기사 2027 필기 개편 총정리 | 5과목→4과목, 공부 순서까지"
       },
-      "items": []
+      "items": [
+        {
+          "id": "jeongcheogi-1a",
+          "label": "1과목 ①",
+          "accent": "#7C3AED",
+          "title": "소프트웨어 설계",
+          "pages": 22,
+          "size": "2.3MB",
+          "version": "v1.0",
+          "file": "files/jeongcheogi-1a-summary-v1.0.pdf",
+          "cover": "img/jeongcheogi-1a-card.jpg",
+          "download_name": "정보처리기사_필기_1과목①_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "jeongcheogi-1b",
+          "label": "1과목 ②",
+          "accent": "#7C3AED",
+          "title": "개발 · 테스트",
+          "pages": 19,
+          "size": "1.8MB",
+          "version": "v1.0",
+          "file": "files/jeongcheogi-1b-summary-v1.0.pdf",
+          "cover": "img/jeongcheogi-1b-card.jpg",
+          "download_name": "정보처리기사_필기_1과목②_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "jeongcheogi-2",
+          "label": "2과목",
+          "accent": "#7C3AED",
+          "title": "데이터베이스 구축",
+          "pages": 25,
+          "size": "2.3MB",
+          "version": "v1.0",
+          "file": "files/jeongcheogi-2-summary-v1.0.pdf",
+          "cover": "img/jeongcheogi-2-card.jpg",
+          "download_name": "정보처리기사_필기_2과목_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "jeongcheogi-3",
+          "label": "3과목",
+          "accent": "#7C3AED",
+          "title": "프로그래밍 언어 활용",
+          "pages": 25,
+          "size": "1.9MB",
+          "version": "v1.0",
+          "file": "files/jeongcheogi-3-summary-v1.0.pdf",
+          "cover": "img/jeongcheogi-3-card.jpg",
+          "download_name": "정보처리기사_필기_3과목_요약노트_v1.0.pdf"
+        },
+        {
+          "id": "jeongcheogi-4",
+          "label": "4과목",
+          "accent": "#7C3AED",
+          "title": "정보시스템 구축관리",
+          "pages": 18,
+          "size": "1.7MB",
+          "version": "v1.0",
+          "file": "files/jeongcheogi-4-summary-v1.0.pdf",
+          "cover": "img/jeongcheogi-4-card.jpg",
+          "download_name": "정보처리기사_필기_4과목_요약노트_v1.0.pdf"
+        }
+      ]
     },
     {
       "id": "bigdata",

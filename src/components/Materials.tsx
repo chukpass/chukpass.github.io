@@ -12,10 +12,10 @@ export default function Materials({ data, error }: { data?: MaterialsData; error
             <h2>{section.title}</h2>
             {section.tag && <span className="tag">{section.tag}</span>}
           </div>
+          {section.intro && <p>{section.intro}</p>}
+          {section.video && <p><a href={`https://youtu.be/${section.video.id}`} target="_blank" rel="noopener">개편 총정리 영상 보기<span className="sr-only"> (새 탭)</span></a></p>}
           {section.status === 'soon' ? (
             <>
-              {section.intro && <p>{section.intro}</p>}
-              {section.video && <p><a href={`https://youtu.be/${section.video.id}`} target="_blank" rel="noopener">개편 총정리 영상 보기<span className="sr-only"> (새 탭)</span></a></p>}
               <div className="soon"><b>준비 중</b>{section.message}</div>
             </>
           ) : (
