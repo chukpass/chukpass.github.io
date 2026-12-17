@@ -30,16 +30,22 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   mockData();
   const { container } = render(<App />);
   const downloads = await screen.findAllByText('⬇ 다운로드');
+  const bigdata = materials.sections.find(item => item.id === 'bigdata')!;
+  const jeongcheogi = materials.sections.find(item => item.id === 'jeongcheogi')!;
+  const sqldAdsp = materials.sections.find(item => item.id === 'sqld-adsp')!;
   expect(downloads).toHaveLength(5);
-  expect(downloads[0].getAttribute('download')).toBe(materials.sections[0].items[0].download_name);
-  expect(screen.getByText(materials.sections[2].message!)).toBeTruthy();
+  expect(downloads[0].getAttribute('download')).toBe(bigdata.items[0].download_name);
+  expect(screen.getByText(sqldAdsp.message!)).toBeTruthy();
+  expect(Array.from(container.querySelectorAll('#jeongcheogi, #bigdata, #sqld-adsp')).map(section => section.querySelector('h2')?.textContent)).toEqual([
+    '정보처리기사(정처기) 필기', '빅데이터분석기사 필기', 'SQLD · ADsP',
+  ]);
   expect(screen.getByText('유튜브 구독하기').getAttribute('href')).toBe(channel.subscribe_url);
   expect(screen.getByText('구독하기').getAttribute('href')).toBe(channel.subscribe_url);
   expect(screen.getAllByText('재생목록 보기')).toHaveLength(5);
   expect(screen.getByText('[정보처리기사] 필기 요약')).toBeTruthy();
   const section = container.querySelector('#jeongcheogi') as HTMLElement;
-  expect(within(section).getByText(materials.sections[1].intro!)).toBeTruthy();
-  expect(within(section).getByText(materials.sections[1].message!)).toBeTruthy();
+  expect(within(section).getByText(jeongcheogi.intro!)).toBeTruthy();
+  expect(within(section).getByText(jeongcheogi.message!)).toBeTruthy();
   expect(within(section).getByText('준비 중')).toBeTruthy();
   const link = within(section).getByRole('link', { name: /개편 총정리 영상 보기/ });
   expect(link.getAttribute('href')).toBe('https://youtu.be/0WeNHeD6N1I');
@@ -47,6 +53,8 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   expect(within(section).queryByRole('tab')).toBeNull();
   expect(section.querySelector('img')).toBeNull();
   expect(screen.getAllByText('재생목록 보기')[0].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLJ-h9WiwyCRs');
+  expect(screen.getByText('[빅데이터분석기사] 필기 요약')).toBeTruthy();
+  expect(screen.getAllByText('재생목록 보기')[1].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLYFSti9G1SQ4');
   expect(screen.getAllByRole('button', { name: /재생$/ })).toHaveLength(6);
   fireEvent.click(screen.getByText('더 보기'));
   expect(screen.getAllByRole('button', { name: /재생$/ })).toHaveLength(12);

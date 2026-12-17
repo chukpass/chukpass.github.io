@@ -5,14 +5,15 @@ test('실제 자료를 검사하고 잘못된 날짜와 ID를 찾는다', () => 
 test('준비 중 자료의 선택 필드와 시험 기간을 검사한다', () => {
   const { data } = loadData();
   const section = data.materials.sections.find(item => item.id === 'jeongcheogi');
+  const sectionPath = `materials.sections[${data.materials.sections.indexOf(section)}]`;
   expect(validateData(data)).toEqual([]);
   section.status = 'cards';
-  expect(validateData(data)).toContain('materials.sections[1].status');
+  expect(validateData(data)).toContain(`${sectionPath}.status`);
   section.status = 'soon';
   section.intro = '  ';
   section.video = { id: 'bad', title: '' };
   data.schedule.exams[0].rounds[0].exam_end = '2020-01-01';
-  expect(validateData(data)).toEqual(expect.arrayContaining(['materials.sections[1].intro', 'materials.sections[1].video.id', 'materials.sections[1].video.title', 'schedule.exams[0].rounds[0].date_order']));
+  expect(validateData(data)).toEqual(expect.arrayContaining([`${sectionPath}.intro`, `${sectionPath}.video.id`, `${sectionPath}.video.title`, 'schedule.exams[0].rounds[0].date_order']));
   section.video = null;
-  expect(validateData(data)).toContain('materials.sections[1].video');
+  expect(validateData(data)).toContain(`${sectionPath}.video`);
 });
