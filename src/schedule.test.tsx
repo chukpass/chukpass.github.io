@@ -21,9 +21,9 @@ test('한국 날짜, D-day와 접수 상태의 경계를 계산한다', () => {
   expect(roundStatus(round, '2027-04-11')).toBe('시험 끝');
 });
 test('종목마다 다음 시험을 골라 날짜순으로 표시하고 종료 상태를 안내한다', () => {
-  expect(nextExams(schedule, '2027-01-01').map(item => item.exam.id)).toEqual(['adsp', 'sqld', 'bigdata']);
+  expect(nextExams(schedule, '2027-01-01').map(item => item.exam.id)).toEqual(['jeongcheogi', 'adsp', 'sqld', 'bigdata']);
   const { rerender } = render(<NextExams data={schedule} today="2027-01-01" />);
-  expect(screen.getAllByRole('article')).toHaveLength(3);
+  expect(screen.getAllByRole('article')).toHaveLength(4);
   rerender(<NextExams data={schedule} today="2028-01-01" />);
   expect(screen.getByText('2027년 일정이 모두 끝났습니다. 새 공고를 기다려 주세요')).toBeTruthy();
 });
@@ -39,4 +39,22 @@ test('탭 클릭과 화살표 키로 종목을 바꾸고 각각 네 회차를 �
   expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   expect(document.activeElement).toBe(tabs[2]);
   expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(5);
+});
+
+test('정보처리기사 시험 기간과 출처를 표시한다', () => {
+  const cbt = schedule.exams[3].rounds[0];
+  const before = new Date(`${cbt.exam}T00:00:00Z`);
+  before.setUTCDate(before.getUTCDate() - 1);
+  const after = new Date(`${cbt.exam_end}T00:00:00Z`);
+  after.setUTCDate(after.getUTCDate() + 1);
+  expect(roundStatus(cbt, before.toISOString().slice(0, 10))).toBe('접수 마감');
+  expect(roundStatus(cbt, cbt.exam)).toBe('시험 기간');
+  expect(roundStatus(cbt, cbt.exam_end!)).toBe('시험 기간');
+  expect(roundStatus(cbt, after.toISOString().slice(0, 10))).toBe('시험 끝');
+  render(<Schedule data={schedule} today="2027-01-01" />);
+  fireEvent.click(screen.getByRole('tab', { name: '정보처리기사' }));
+  expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(7);
+  expect(screen.queryByText('사전점수 공개')).toBeNull();
+  expect(screen.getByRole('link').getAttribute('href')).toContain('q-net.or.kr');
+  expect(screen.getByText(schedule.exams[3].notes![0])).toBeTruthy();
 });

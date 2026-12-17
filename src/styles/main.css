@@ -44,7 +44,9 @@ nav{position:sticky;top:0;z-index:2;background:white}.nav{display:flex;align-ite
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:14px
 }
-.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.next-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.next-grid{grid-template-columns:minmax(0,1fr)}}
 .schedule-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(11,31,92,.08);line-height:1.7}
 .schedule-card h3{color:#0B1F5C;font-size:16px}.schedule-card strong,.applying{color:#a70d28;font-weight:900}
 .schedule-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.schedule-tabs button{border:0;border-radius:10px;background:#e8eeff;color:#2546b8;padding:10px;font:inherit;font-weight:800;cursor:pointer}.schedule-tabs button[aria-selected=true]{background:#0B1F5C;color:white}
@@ -168,3 +170,9 @@ button:focus-visible {
     scroll-behavior:auto
   }
 }
+
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.summary-card{min-width:0;background:#fff;border:1px solid #d3dceb;border-radius:12px;padding:16px}.summary-card img{width:100%;aspect-ratio:16/9;object-fit:contain}.summary-card h4{margin:12px 0}.summary-card ul{padding-left:20px}@media(max-width:900px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.summary-grid{grid-template-columns:minmax(0,1fr)}}
+
+.summary-section{padding:0}
+.summary-section a:not(:has(img)){text-decoration:underline}
+.schedule-tabs button{max-width:100%;overflow-wrap:anywhere}
