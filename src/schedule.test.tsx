@@ -58,5 +58,15 @@ test('정보처리기사 시험 기간과 출처를 표시한다', () => {
   expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(7);
   expect(screen.queryByText('사전점수 공개')).toBeNull();
   expect(screen.getByRole('link').getAttribute('href')).toContain('q-net.or.kr');
-  expect(screen.getByText(schedule.exams[0].notes![0])).toBeTruthy();
+  const lines = Array.from(document.querySelectorAll('.schedule-source'));
+  expect(lines.map(line => line.tagName)).toEqual(['P', 'P', 'P', 'P']);
+  expect(lines.slice(0, 2).map(line => line.textContent)).toEqual(schedule.exams[0].notes);
+  expect(lines[2].querySelector('a')?.href).toContain('q-net.or.kr');
+  expect(lines[3].textContent).toBe(schedule.exams[0].source?.guide);
+  expect(screen.queryByRole('listitem')).toBeNull();
+  fireEvent.click(screen.getByRole('tab', { name: '빅데이터분석기사' }));
+  const bigdataLines = Array.from(document.querySelectorAll('.schedule-source'));
+  expect(bigdataLines).toHaveLength(2);
+  expect(bigdataLines[0].querySelector('a')?.href).toBe(schedule.source.url);
+  expect(bigdataLines[1].textContent).toContain('자료:');
 });

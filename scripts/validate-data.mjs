@@ -90,6 +90,10 @@ export function validateData(data, publicRoot = root) {
           str(s.message, p + '.message');
         }
         if (s.intro !== undefined) str(s.intro, p + '.intro');
+        if (s.facts !== undefined) {
+          arr(s.facts, p + '.facts', str);
+          if (Array.isArray(s.facts) && s.facts.length === 0) fail(p + '.facts');
+        }
         if (s.video !== undefined && obj(s.video, p + '.video')) {
           video(s.video.id, p + '.video.id');
           str(s.video.title, p + '.video.title');
