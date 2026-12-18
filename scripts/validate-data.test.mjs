@@ -24,3 +24,13 @@ test('공개 자료의 영상 ID를 검사한다', () => {
   data.materials.sections[index].video.id = 'bad';
   expect(validateData(data)).toContain(`materials.sections[${index}].video.id`);
 });
+
+test('정보 칩은 비어 있지 않은 문자열 배열이어야 한다', () => {
+  const { data } = loadData();
+  const index = data.materials.sections.findIndex(item => item.id === 'jeongcheogi');
+  const section = data.materials.sections[index];
+  section.facts = [];
+  expect(validateData(data)).toContain(`materials.sections[${index}].facts`);
+  section.facts = ['정상', '  '];
+  expect(validateData(data)).toContain(`materials.sections[${index}].facts[1]`);
+});

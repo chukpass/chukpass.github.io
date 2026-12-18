@@ -13,7 +13,8 @@ export default function Materials({ data, error }: { data?: MaterialsData; error
             {section.tag && <span className="tag">{section.tag}</span>}
           </div>
           {section.intro && <p>{section.intro}</p>}
-          {section.video && <p><a href={`https://youtu.be/${section.video.id}`} target="_blank" rel="noopener">개편 총정리 영상 보기<span className="sr-only"> (새 탭)</span></a></p>}
+          {section.facts && <ul className="material-facts">{section.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>}
+          {section.video && <p className="material-video"><a href={`https://youtu.be/${section.video.id}`} target="_blank" rel="noopener">개편 총정리 영상 보기<span className="sr-only"> (새 탭)</span></a></p>}
           {section.status === 'soon' ? (
             <>
               <div className="soon"><b>준비 중</b>{section.message}</div>

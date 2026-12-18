@@ -5,7 +5,11 @@
       "title": "정보처리기사(정처기) 필기",
       "tag": "2027 새 출제기준",
       "status": "open",
-      "intro": "2027.1.1~2029.12.31 출제기준: 4과목 × 20문항 = 80문항, 2시간. 과목마다 40점 이상, 전 과목 평균 60점 이상이면 합격입니다.",
+      "facts": [
+        "출제기준 2027.1.1~2029.12.31",
+        "4과목 × 20문항 = 80문항 · 2시간",
+        "합격: 과목마다 40점 이상, 전 과목 평균 60점 이상"
+      ],
       "video": {
         "id": "0WeNHeD6N1I",
         "title": "정보처리기사 2027 필기 개편 총정리 | 5과목→4과목, 공부 순서까지"
@@ -14,7 +18,7 @@
         {
           "id": "jeongcheogi-1a",
           "label": "1과목 ①",
-          "accent": "#7C3AED",
+          "accent": "#0EA5E9",
           "title": "소프트웨어 설계",
           "pages": 22,
           "size": "2.3MB",
@@ -26,7 +30,7 @@
         {
           "id": "jeongcheogi-1b",
           "label": "1과목 ②",
-          "accent": "#7C3AED",
+          "accent": "#84CC16",
           "title": "개발 · 테스트",
           "pages": 19,
           "size": "1.8MB",
@@ -38,7 +42,7 @@
         {
           "id": "jeongcheogi-2",
           "label": "2과목",
-          "accent": "#7C3AED",
+          "accent": "#F59E0B",
           "title": "데이터베이스 구축",
           "pages": 25,
           "size": "2.3MB",
@@ -50,7 +54,7 @@
         {
           "id": "jeongcheogi-3",
           "label": "3과목",
-          "accent": "#7C3AED",
+          "accent": "#F87171",
           "title": "프로그래밍 언어 활용",
           "pages": 25,
           "size": "1.9MB",
@@ -62,7 +66,7 @@
         {
           "id": "jeongcheogi-4",
           "label": "4과목",
-          "accent": "#7C3AED",
+          "accent": "#E879F9",
           "title": "정보시스템 구축관리",
           "pages": 18,
           "size": "1.7MB",

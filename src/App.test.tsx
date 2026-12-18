@@ -43,7 +43,7 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   expect(screen.getAllByText('재생목록 보기')).toHaveLength(5);
   expect(screen.getByText('[정보처리기사] 필기 요약')).toBeTruthy();
   const section = container.querySelector('#jeongcheogi') as HTMLElement;
-  expect(within(section).getByText(jeongcheogi.intro!)).toBeTruthy();
+  expect(within(section).getAllByRole('listitem').map(item => item.textContent)).toEqual(jeongcheogi.facts);
   expect(within(section).queryByText('준비 중')).toBeNull();
   const link = within(section).getByRole('link', { name: /개편 총정리 영상 보기/ });
   expect(link.getAttribute('href')).toBe('https://youtu.be/0WeNHeD6N1I');
@@ -65,6 +65,7 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   expect(within(bigdataSection).getAllByText('⬇ 다운로드')).toHaveLength(5);
   expect(within(bigdataSection).getAllByText('⬇ 다운로드')[0].getAttribute('download')).toBe(bigdata.items[0].download_name);
   expect(bigdataSection.querySelector(':scope > p')).toBeNull();
+  expect(bigdataSection.querySelector('.material-facts')).toBeNull();
   expect(screen.getAllByText('재생목록 보기')[0].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLJ-h9WiwyCRs');
   expect(screen.getByText('[빅데이터분석기사] 필기 요약')).toBeTruthy();
   expect(screen.getAllByText('재생목록 보기')[1].getAttribute('href')).toBe('https://www.youtube.com/playlist?list=PLYFSti9G1SQ4');

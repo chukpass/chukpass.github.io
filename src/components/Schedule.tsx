@@ -40,7 +40,7 @@ export function Schedule({ data, error, today = koreanToday() }: Props) {
           <th scope="row">{roundName(round)} {round === next && <span className="next-label">다음 시험</span>}</th><td>{period(round.apply)}</td><td>{examDate(round)}</td>{showPreScore && <td>{round.pre_score ? period(round.pre_score) : '—'}</td>}<td>{formatDate(round.result)}</td>
         </tr>)}</tbody>
       </table></div></div>
-      {exam.notes && <ul>{exam.notes.map(note => <li key={note}>{note}</li>)}</ul>}
+      {exam.notes?.map(note => <p className="schedule-source" key={note}>{note}</p>)}
       <p className="schedule-source"><a href={source?.url} target="_blank" rel="noopener">{source?.title}<span className="sr-only"> (새 탭)</span></a> · 확인 {exam.checked_at ?? data.checked_at}</p>
       <p className="schedule-source">{exam.source?.guide ?? '자료: 한국데이터산업진흥원 2027년도 데이터자격검정 시행 공고. 일정은 바뀔 수 있으니 접수 전 데이터자격검정 사이트에서 확인하세요.'}</p>
     </>}
