@@ -33,7 +33,7 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   const bigdata = materials.sections.find(item => item.id === 'bigdata')!;
   const jeongcheogi = materials.sections.find(item => item.id === 'jeongcheogi')!;
   const sqldAdsp = materials.sections.find(item => item.id === 'sqld-adsp')!;
-  expect(downloads).toHaveLength(10);
+  expect(downloads).toHaveLength(11);
   expect(screen.getByText(sqldAdsp.message!)).toBeTruthy();
   expect(Array.from(container.querySelectorAll('#jeongcheogi, #bigdata, #sqld-adsp')).map(section => section.querySelector('h2')?.textContent)).toEqual([
     '정보처리기사(정처기) 필기', '빅데이터분석기사 필기', 'SQLD · ADsP',
@@ -50,12 +50,17 @@ test('자료, 영상, 재생목록과 채널을 표시하고 하나의 영상만
   expect(link.getAttribute('target')).toBe('_blank');
   expect(within(section).queryByRole('tab')).toBeNull();
   const cards = section.querySelectorAll('article.card');
-  expect(cards).toHaveLength(5);
+  expect(cards).toHaveLength(6);
+  const book = within(cards[0] as HTMLElement);
+  expect(book.getByRole('link', { name: '⬇ 다운로드' }).getAttribute('href')).toBe('files/jeongcheogi-book-v1.0.pdf');
+  expect(book.getByRole('link', { name: '⬇ 다운로드' }).getAttribute('download')).toBe('정보처리기사_필기_2027_통합교재_v1.0.pdf');
+  expect(book.getByRole('link', { name: /바로 보기/ }).getAttribute('href')).toBe('files/jeongcheogi-book-v1.0.pdf');
+  expect(book.getByText('158쪽 · 7.2MB · v1.0')).toBeTruthy();
   jeongcheogi.items.forEach((item, index) => {
     const card = within(cards[index] as HTMLElement);
     const download = card.getByRole('link', { name: '⬇ 다운로드' });
     const view = card.getByRole('link', { name: /바로 보기/ });
-    expect(item.file).toBe(`files/jeongcheogi-${['1a', '1b', '2', '3', '4'][index]}-summary-v1.0.pdf`);
+    if (index > 0) expect(item.file).toBe(`files/jeongcheogi-${['1a', '1b', '2', '3', '4'][index - 1]}-summary-v1.0.pdf`);
     expect(download.getAttribute('href')).toBe(item.file);
     expect(download.getAttribute('download')).toBe(item.download_name);
     expect(view.getAttribute('href')).toBe(item.file);
