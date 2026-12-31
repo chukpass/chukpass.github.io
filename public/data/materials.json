@@ -16,6 +16,18 @@
       },
       "items": [
         {
+          "id": "jeongcheogi-book",
+          "label": "통합 교재",
+          "accent": "#FACC15",
+          "title": "4과목 핵심 정리",
+          "pages": 158,
+          "size": "7.2MB",
+          "version": "v1.0",
+          "file": "files/jeongcheogi-book-v1.0.pdf",
+          "cover": "img/jeongcheogi-book-card.jpg",
+          "download_name": "정보처리기사_필기_2027_통합교재_v1.0.pdf"
+        },
+        {
           "id": "jeongcheogi-1a",
           "label": "1과목 ①",
           "accent": "#0EA5E9",
